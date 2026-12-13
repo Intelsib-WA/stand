@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!-- Вход в WAChat через Google. Google не возвращает людей на pc411.local, поэтому возвращает сюда,
+     а страница сразу передаёт ответ чату. Адрес чата задан здесь и ниоткуда не берётся.
+     Счётчики сюда не ставить: в адресе страницы код входа. -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Вход в WAChat</title>
+    <style>
+        body { margin: 20vh auto 0; max-width: 28rem; padding: 0 1.5rem; font: 1rem/1.6 Arial, sans-serif; color: #1d1d1b; }
+        a { color: #b92725; }
+    </style>
+    <script>
+        const answer = new URLSearchParams(location.search);
+        const passed = new URLSearchParams();
+        for (const name of ["code", "state", "error"]) if (answer.has(name)) passed.set(name, answer.get(name));
+        history.replaceState(null, "", location.pathname);
+        location.replace("https://pc411.local/chat/login#" + passed);
+    </script>
+</head>
+
+<body>
+    <p>Возвращаемся в WAChat…</p>
+    <p>Если чат не открылся, проверьте, что вы в сети офиса, и <a href="https://pc411.local/chat/login">войдите ещё раз</a>.</p>
+</body>
+
+</html>
